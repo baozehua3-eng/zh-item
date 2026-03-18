@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏赛季活动奖励规划</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>游戏赛季活动奖励规划</h1>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="items">道具价值总表</button>
+        <button class="tab-btn" data-tab="signin">签到奖励规划</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- 页签1: 道具价值总表 -->
+      <section id="tab-items" class="tab-panel active">
+        <div class="panel-header">
+          <h2>道具奖励价值总表</h2>
+          <div class="actions">
+            <button id="btn-add-item" class="btn btn-primary">新增道具</button>
+            <button id="btn-import-excel" class="btn btn-primary">导入 Excel</button>
+            <input type="file" id="file-excel" accept=".xlsx,.xls" style="display:none">
+            <button id="btn-reload-config" class="btn btn-secondary">从配置重新加载</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>道具图片</th>
+                <th>道具 ID</th>
+                <th>道具名称</th>
+                <th>价值（钻石）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody">
+              <!-- 由 JS 动态填充 -->
+            </tbody>
+          </table>
+        </div>
+        <div class="summary" id="items-summary">
+          共 <span id="items-count">0</span> 种道具
+        </div>
+      </section>
+
+      <!-- 页签2: 签到奖励规划 -->
+      <section id="tab-signin" class="tab-panel">
+        <div class="panel-header">
+          <h2>签到奖励规划</h2>
+          <div class="signin-config">
+            <label>天数：</label>
+            <select id="signin-days-select">
+              <option value="7">7 天</option>
+              <option value="14">14 天</option>
+              <option value="21">21 天</option>
+              <option value="28">28 天</option>
+            </select>
+            <label>每组：</label>
+            <select id="signin-group-size">
+              <option value="3">3 天</option>
+              <option value="5">5 天</option>
+              <option value="7" selected>7 天</option>
+              <option value="14">14 天</option>
+            </select>
+            <button id="btn-apply-days" class="btn btn-primary">应用</button>
+            <button id="btn-export-signin" class="btn btn-secondary">导出 Excel</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>第n组</th>
+                <th>天数</th>
+                <th>奖励预览</th>
+                <th>道具选择</th>
+                <th>数量</th>
+                <th>当日价值（钻石）</th>
+              </tr>
+            </thead>
+            <tbody id="signin-tbody">
+              <!-- 由 JS 动态填充 -->
+            </tbody>
+          </table>
+        </div>
+        <div class="summary" id="signin-summary">
+          总价值：<span id="signin-total-value">0</span> 钻石
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 道具编辑弹窗 -->
+  <div id="item-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">新增道具</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="item-form">
+        <input type="hidden" id="item-edit-id" value="">
+        <div class="form-group">
+          <label for="item-id">道具 ID</label>
+          <input type="text" id="item-id" required placeholder="如 item_001">
+        </div>
+        <div class="form-group">
+          <label for="item-name">道具名称</label>
+          <input type="text" id="item-name" required placeholder="如 金币">
+        </div>
+        <div class="form-group">
+          <label for="item-value">钻石价值</label>
+          <input type="number" id="item-value" required min="0" placeholder="0">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/signin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
